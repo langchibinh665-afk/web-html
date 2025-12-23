@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư viện HTML - BÌNH Code Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow: 0 5px 15px rgba(0,0,0,0.08);
+            --code-bg: #f1f3f9;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .dark-mode {
+            --primary-color: #7209b7;
+            --secondary-color: #4361ee;
+            --text-color: #f8f9fa;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --border-color: #333;
+            --shadow: 0 5px 15px rgba(0,0,0,0.3);
+            --code-bg: #2d2d2d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: var(--transition);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color 0.5s ease;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Logo */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #00ff00, #0099ff, #6600ff, #ff00ff);
+            background-size: 400% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbow 8s linear infinite;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 400% 50%; }
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            opacity: 0.8;
+        }
+
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            position: relative;
+            width: 70px;
+            height: 34px;
+        }
+
+        .toggle-checkbox {
+            display: none;
+        }
+
+        .toggle-label {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #3a0ca3, #4361ee);
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .toggle-label:after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 30px;
+            height: 30px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(36px);
+            background-color: #f8f9fa;
+        }
+
+        .toggle-checkbox:checked + .toggle-label {
+            background: linear-gradient(145deg, #121212, #2d2d2d);
+        }
+
+        .toggle-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            z-index: 1;
+        }
+
+        .sun-icon {
+            left: 10px;
+            color: #ffd700;
+        }
+
+        .moon-icon {
+            right: 10px;
+            color: #f8f9fa;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+
+        /* Code Cards */
+        .code-section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .card-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .card-header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .code-example {
+            background-color: var(--code-bg);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .code-example pre {
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: var(--text-color);
+        }
+
+        .code-explanation {
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .code-explanation ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .code-explanation li {
+            margin-bottom: 5px;
+        }
+
+        /* Demo Preview */
+        .demo-preview {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .demo-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--card-bg);
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #00ff00, #0099ff, #6600ff, #ff00ff);
+            background-size: 400% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbow 8s linear infinite;
+        }
+
+        .footer-text {
+            color: var(--text-color);
+            opacity: 0.7;
+            max-width: 600px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Animation for tech effect */
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">BÌNH</div>
+                    <div class="logo-text">Thư viện HTML & CSS</div>
+                </div>
+                
+                <div class="theme-toggle">
+                    <i class="fas fa-sun toggle-icon sun-icon"></i>
+                    <input type="checkbox" id="dark-mode-toggle" class="toggle-checkbox">
+                    <label for="dark-mode-toggle" class="toggle-label"></label>
+                    <i class="fas fa-moon toggle-icon moon-icon"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Thư viện HTML & CSS</h1>
+            <p>Khám phá các thẻ HTML và thuộc tính CSS cơ bản với ví dụ trực quan. Học cách xây dựng trang web từ những thành phần cơ bản nhất.</p>
+            <p style="font-size: 1rem; opacity: 0.9;">Tổng hợp bởi <strong>BÌNH Code Hub</strong></p>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="code-section">
+            <h2 class="section-title">HTML Cơ Bản</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Thẻ Tiêu đề & Đoạn văn</h3>
+                        <p>&lt;h1&gt; đến &lt;h6&gt;, &lt;p&gt;</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-example">
+                            <pre>&lt;h1&gt;Tiêu đề chính&lt;/h1&gt;
+&lt;h2&gt;Tiêu đề phụ&lt;/h2&gt;
+&lt;h3&gt;Tiêu đề nhỏ hơn&lt;/h3&gt;
+&lt;p&gt;Đây là một đoạn văn bản.&lt;/p&gt;
+&lt;p&gt;Đoạn văn thứ hai với &lt;strong&gt;chữ in đậm&lt;/strong&gt; 
+và &lt;em&gt;chữ in nghiêng&lt;/em&gt;.&lt;/p&gt;</pre>
+                        </div>
+                        <div class="demo-preview">
+                            <div class="demo-title">Kết quả:</div>
+                            <h1 style="font-size: 1.5rem; margin-bottom: 10px;">Tiêu đề chính</h1>
+                            <h2 style="font-size: 1.3rem; margin-bottom: 8px;">Tiêu đề phụ</h2>
+                            <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Tiêu đề nhỏ hơn</h3>
+                            <p>Đây là một đoạn văn bản.</p>
+                            <p>Đoạn văn thứ hai với <strong>chữ in đậm</strong> và <em>chữ in nghiêng</em>.</p>
+                        </div>
+                        <div class="code-explanation">
+                            <p><strong>Giải thích:</strong></p>
+                            <ul>
+                                <li>Thẻ &lt;h1&gt; đến &lt;h6&gt; dùng cho tiêu đề</li>
+                                <li>Thẻ &lt;p&gt; dùng để tạo đoạn văn bản</li>
+                                <li>Thẻ &lt;strong&gt; làm chữ đậm</li>
+                                <li>Thẻ &lt;em&gt; làm chữ nghiêng</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Liên kết & Hình ảnh</h3>
+                        <p>&lt;a&gt;, &lt;img&gt;</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-example">
+                            <pre>&lt;!-- Liên kết --&gt;
+&lt;a href="https://www.example.com" target="_blank"&gt;
+    Truy cập Example.com
+&lt;/a&gt;
+
+&lt;!-- Hình ảnh --&gt;
+&lt;img src="https://via.placeholder.com/300x150" 
+     alt="Hình ảnh minh họa" 
+     width="300" height="150"&gt;
+
+&lt;!-- Liên kết với hình ảnh --&gt;
+&lt;a href="https://www.google.com"&gt;
+    &lt;img src="https://via.placeholder.com/100x50" 
+         alt="Google"&gt;
+&lt;/a&gt;</pre>
+                        </div>
+                        <div class="demo-preview">
+                            <div class="demo-title">Kết quả:</div>
+                            <p><a href="https://www.example.com" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: bold;">Truy cập Example.com</a></p>
+                            <img src="https://via.placeholder.com/300x150/4361ee/ffffff?text=Hình+ảnh+mẫu" alt="Hình ảnh minh họa" width="300" height="150" style="max-width: 100%; border-radius: 5px; margin: 10px 0;">
+                            <p><a href="https://www.google.com"><img src="https://via.placeholder.com/100x50/3a0ca3/ffffff?text=Google" alt="Google" style="border-radius: 5px;"></a></p>
+                        </div>
+                        <div class="code-explanation">
+                            <p><strong>Giải thích:</strong></p>
+                            <ul>
+                                <li>Thuộc tính <code>href</code> xác định đích đến</li>
+                                <li><code>target="_blank"</code> mở liên kết trong tab mới</li>
+                                <li><code>src</code> xác định đường dẫn hình ảnh</li>
+                                <li><code>alt</code> cung cấp văn bản thay thế</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Danh sách</h3>
+                        <p>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-example">
+                            <pre>&lt;!-- Danh sách không thứ tự --&gt;
+&lt;ul&gt;
+    &lt;li&gt;Mục 1&lt;/li&gt;
+    &lt;li&gt;Mục 2&lt;/li&gt;
+    &lt;li&gt;Mục 3&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Danh sách có thứ tự --&gt;
+&lt;ol&gt;
+    &lt;li&gt;Bước thứ nhất&lt;/li&gt;
+    &lt;li&gt;Bước thứ hai&lt;/li&gt;
+    &lt;li&gt;Bước thứ ba&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Danh sách lồng nhau --&gt;
+&lt;ul&gt;
+    &lt;li&gt;Mục chính 1
+        &lt;ul&gt;
+            &lt;li&gt;Mục con 1.1&lt;/li&gt;
+            &lt;li&gt;Mục con 1.2&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/li&gt;
+    &lt;li&gt;Mục chính 2&lt;/li&gt;
+&lt;/ul&gt;</pre>
+                        </div>
+                        <div class="demo-preview">
+                            <div class="demo-title">Kết quả:</div>
+                            <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+                                <div>
+                                    <p><strong>Danh sách không thứ tự:</strong></p>
+                                    <ul>
+                                        <li>Mục 1</li>
+                                        <li>Mục 2</li>
+                                        <li>Mục 3</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <p><strong>Danh sách có thứ tự:</strong></p>
+                                    <ol>
+                                        <li>Bước thứ nhất</li>
+                                        <li>Bước thứ hai</li>
+                                        <li>Bước thứ ba</li>
+                                    </ol>
+                                </div>
+                            </div>
+                            <div>
+                                <p><strong>Danh sách lồng nhau:</strong></p>
+                                <ul>
+                                    <li>Mục chính 1
+                                        <ul>
+                                            <li>Mục con 1.1</li>
+                                            <li>Mục con 1.2</li>
+                                        </ul>
+                                    </li>
+                                    <li>Mục chính 2</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="code-explanation">
+                            <p><strong>Giải thích:</strong></p>
+                            <ul>
+                                <li>&lt;ul&gt; tạo danh sách không thứ tự</li>
+                                <li>&lt;ol&gt; tạo danh sách có thứ tự</li>
+                                <li>&lt;li&gt; định nghĩa mỗi mục trong danh sách</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="code-section">
+            <h2 class="section-title">Biểu mẫu & Bảng</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Biểu mẫu cơ bản</h3>
+                        <p>&lt;form&gt;, &lt;input&gt;, &lt;button&gt;</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-example">
+                            <pre>&lt;form action="/submit" method="POST"&gt;
+    &lt;label for="name"&gt;Họ và tên:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name" 
+           placeholder="Nhập họ tên" required&gt;
+    
+    &lt;label for="email"&gt;Email:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" 
+           placeholder="example@email.com" required&gt;
+    
+    &lt;label for="country"&gt;Quốc gia:&lt;/label&gt;
+    &lt;select id="country" name="country"&gt;
+        &lt;option value="vn"&gt;Việt Nam&lt;/option&gt;
+        &lt;option value="us"&gt;Hoa Kỳ&lt;/option&gt;
+        &lt;option value="uk"&gt;Anh&lt;/option&gt;
+    &lt;/select&gt;
+    
+    &lt;label&gt;Giới tính:&lt;/label&gt;
+    &lt;input type="radio" id="male" name="gender" value="male"&gt;
+    &lt;label for="male"&gt;Nam&lt;/label&gt;
+    &lt;input type="radio" id="female" name="gender" value="female"&gt;
+    &lt;label for="female"&gt;Nữ&lt;/label&gt;
+    
+    &lt;button type="submit"&gt;Đăng ký&lt;/button&gt;
+&lt;/form&gt;</pre>
+                        </div>
+                        <div class="demo-preview">
+                            <div class="demo-title">Kết quả:</div>
+                            <form style="background: #f5f5f5; padding: 15px; border-radius: 5px;">
+                                <div style="margin-bottom: 10px;">
+                                    <label for="demo-name">Họ và tên:</label><br>
+                                    <input type="text" id="demo-name" placeholder="Nhập họ tên" style="width: 100%; padding: 8px; margin-top: 5px;">
+                                </div>
+                                
+                                <div style="margin-bottom: 10px;">
+                                    <label for="demo-email">Email:</label><br>
+                                    <input type="email" id="demo-email" placeholder="example@email.com" style="width: 100%; padding: 8px; margin-top: 5px;">
+                                </div>
+                                
+                                <div style="margin-bottom: 10px;">
+                                    <label for="demo-country">Quốc gia:</label><br>
+                                    <select id="demo-country" style="width: 100%; padding: 8px; margin-top: 5px;">
+                                        <option value="vn">Việt Nam</option>
+                                        <option value="us">Hoa Kỳ</option>
+                                        <option value="uk">Anh</option>
+                                    </select>
+                                </div>
+                                
+                                <div style="margin-bottom: 15px;">
+                                    <label>Giới tính:</label><br>
+                                    <input type="radio" id="demo-male" name="demo-gender" value="male">
+                                    <label for="demo-male">Nam</label>
+                                    <input type="radio" id="demo-female" name="demo-gender" value="female" style="margin-left: 15px;">
+                                    <label for="demo-female">Nữ</label>
+                                </div>
+                                
+                                <button type="button" style="background: var(--primary-color); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">Đăng ký</button>
+                            </form>
+                        </div>
+                        <div class="code-explanation">
+                            <p><strong>Giải thích:</strong></p>
+                            <ul>
+                                <li><code>&lt;form&gt;</code> định nghĩa biểu mẫu</li>
+                                <li><code>&lt;input&gt;</code> thu thập dữ liệu người dùng</li>
+                                <li><code>&lt;select&gt;</code> tạo danh sách thả xuống</li>
+                                <li><code>&lt;button&gt;</code> tạo nút gửi biểu mẫu</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Bảng dữ liệu</h3>
+                        <p>&lt;table&gt;, &lt;tr&gt;, &lt;td&gt;, &lt;th&gt;</p>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-example">
+                            <pre>&lt;table border="1"&gt;
+    &lt;caption&gt;Bảng điểm học sinh&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;STT&lt;/th&gt;
+            &lt;th&gt;Họ và tên&lt;/th&gt;
+            &lt;th&gt;Toán&lt;/th&gt;
+            &lt;th&gt;Văn&lt;/th&gt;
+            &lt;th&gt;Anh&lt;/th&gt;
+            &lt;th&gt;Điểm TB&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;1&lt;/td&gt;
+            &lt;td&gt;Nguyễn Văn A&lt;/td&gt;
+            &lt;td&gt;9.0&lt;/td&gt;
+            &lt;td&gt;8.5&lt;/td&gt;
+            &lt;td&gt;9.5&lt;/td&gt;
+            &lt;td&gt;9.0&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;2&lt;/td&gt;
+            &lt;td&gt;Trần Thị B&lt;/td&gt;
+            &lt;td&gt;8.5&lt;/td&gt;
+            &lt;td&gt;9.0&lt;/td&gt;
+            &lt;td&gt;8.0&lt;/td&gt;
+            &lt;td&gt;8.5&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+    &lt;tfoot&gt;
+        &lt;tr&gt;
+            &lt;td colspan="5"&gt;Điểm trung bình lớp&lt;/td&gt;
+            &lt;td&gt;8.8&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tfoot&gt;
+&lt;/table&gt;</pre>
+                        </div>
+                        <div class="demo-preview">
+                            <div class="demo-title">Kết quả:</div>
+                            <table border="1" style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+                                <caption style="font-weight: bold; margin-bottom: 10px;">Bảng điểm học sinh</caption>
+                                <thead>
+                                    <tr style="background-color: #f2f2f2;">
+                                        <th style="padding: 8px; text-align: center;">STT</th>
+                                        <th style="padding: 8px; text-align: left;">Họ và tên</th>
+                                        <th style="padding: 8px; text-align: center;">Toán</th>
+                                        <th style="padding: 8px; text-align: center;">Văn</th>
+                                        <th style="padding: 8px; text-align: center;">Anh</th>
+                                        <th style="padding: 8px; text-align: center;">Điểm TB</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: 8px; text-align: center;">1</td>
+                                        <td style="padding: 8px;">Nguyễn Văn A</td>
+                                        <td style="padding: 8px; text-align: center;">9.0</td>
+                                        <td style="padding: 8px; text-align: center;">8.5</td>
+                                        <td style="padding: 8px; text-align: center;">9.5</td>
+                                        <td style="padding: 8px; text-align: center;">9.0</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; text-align: center;">2</td>
+                                        <td style="padding: 8px;">Trần Thị B</td>
+                                        <td style="padding: 8px; text-align: center;">8.5</td>
+                                        <td style="padding: 8px; text-align: center;">9.0</td>
+                                        <td style="padding: 8px; text-align: center;">8.0</td>
+                                        <td style="padding: 8px; text-align: center;">8.5</td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr style="background-color: #f2f2f2; font-weight: bold;">
+                                        <td style="padding: 8px;" colspan="5">Điểm trung bình lớp</td>
+                                        <td style="padding: 8px; text-align: center;">8.8</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                        <div class="code-explanation">
+                            <p><strong>Giải thích:</strong></p>
+                            <ul>
+                                <li><code>&lt;table&gt;</code> định nghĩa một bảng</li>
+                                <li><code>&lt;tr&gt;</code> định nghĩa một hàng</li>
+                                <li><code>&lt;th&gt;</code> định nghĩa ô tiêu đề</li>
+                                <li><code>&lt;td&gt;</code> định nghĩa ô dữ liệu</li>
+                                <li><code>colspan</code> mở rộng ô qua nhiều cột</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">BÌNH</div>
+                <p class="footer-text">Thư viện HTML & CSS - Nơi tổng hợp kiến thức lập trình web cơ bản dành cho người mới bắt đầu.</p>
+                <p class="footer-text">© 2023 BÌNH Code Hub. Tất cả các quyền được bảo lưu.</p>
+                <p class="footer-text">Made with <span style="color: #e74c3c;">❤</span> for the developer community</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Lấy toggle và body
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const body = document.body;
+
+        // Kiểm tra cài đặt dark mode từ localStorage
+        if (localStorage.getItem('dark-mode') === 'enabled') {
+            body.classList.add('dark-mode');
+            darkModeToggle.checked = true;
+        }
+
+        // Lắng nghe sự kiện toggle
+        darkModeToggle.addEventListener('change', function() {
+            if (this.checked) {
+                body.classList.add('dark-mode');
+                localStorage.setItem('dark-mode', 'enabled');
+                
+                // Thêm hiệu ứng công nghệ
+                const techEffect = document.createElement('div');
+                techEffect.style.position = 'fixed';
+                techEffect.style.top = '0';
+                techEffect.style.left = '0';
+                techEffect.style.width = '100%';
+                techEffect.style.height = '100%';
+                techEffect.style.background = 'linear-gradient(45deg, rgba(114,9,183,0.2), rgba(67,97,238,0.2))';
+                techEffect.style.zIndex = '9999';
+                techEffect.style.pointerEvents = 'none';
+                techEffect.style.opacity = '0';
+                techEffect.style.animation = 'fadeInOut 0.8s ease';
+                document.body.appendChild(techEffect);
+                
+                setTimeout(() => {
+                    document.body.removeChild(techEffect);
+                }, 800);
+                
+            } else {
+                body.classList.remove('dark-mode');
+                localStorage.setItem('dark-mode', 'disabled');
+                
+                // Thêm hiệu ứng công nghệ
+                const techEffect = document.createElement('div');
+                techEffect.style.position = 'fixed';
+                techEffect.style.top = '0';
+                techEffect.style.left = '0';
+                techEffect.style.width = '100%';
+                techEffect.style.height = '100%';
+                techEffect.style.background = 'linear-gradient(45deg, rgba(67,97,238,0.2), rgba(58,12,163,0.2))';
+                techEffect.style.zIndex = '9999';
+                techEffect.style.pointerEvents = 'none';
+                techEffect.style.opacity = '0';
+                techEffect.style.animation = 'fadeInOut 0.8s ease';
+                document.body.appendChild(techEffect);
+                
+                setTimeout(() => {
+                    document.body.removeChild(techEffect);
+                }, 800);
+            }
+        });
+
+        // Hiệu ứng cho logo khi hover
+        const logo = document.querySelector('.logo');
+        logo.addEventListener('mouseenter', function() {
+            this.style.transform = 'scale(1.05)';
+            this.style.filter = 'brightness(1.2)';
+        });
+        
+        logo.addEventListener('mouseleave', function() {
+            this.style.transform = 'scale(1)';
+            this.style.filter = 'brightness(1)';
+        });
+    </script>
+</body>
+</html>
